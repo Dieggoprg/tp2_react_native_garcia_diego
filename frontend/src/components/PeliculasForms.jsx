@@ -1,26 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 function PeliculaForm({ onSubmit, peliculaEditando, onCancelarEdicion }) {
-
-  const [form, setForm] = useState({
-    title: "",
-    description: "",
-    gender: "",
-    año: "",
-  });
-
-  useEffect(() => {
-    if (peliculaEditando) {
-      setForm({
-        title: peliculaEditando.title,
-        description: peliculaEditando.description,
-        gender: peliculaEditando.gender,
-        año: peliculaEditando.año || "",
-      });
-    } else {
-      setForm({ title: "", description: "", gender: "", año: "" });
-    }
-  }, [peliculaEditando]); // se ejecuta cuando cambia peliculaEditando
+  const [form, setForm] = useState(() => ({
+    title: peliculaEditando?.title || "",
+    description: peliculaEditando?.description || "",
+    gender: peliculaEditando?.gender || "",
+    año: peliculaEditando?.año || "",
+  }));
 
   const handleChange = (e) => {
     const { name, value } = e.target;

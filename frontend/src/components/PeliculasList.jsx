@@ -1,8 +1,7 @@
 import PeliculaItem from "./PeliculasItem";
 
 function PeliculaList({ peliculas, onEditar, onEliminar }) {
-
-  if (peliculas.length === 0) {
+  if (!peliculas || peliculas.length === 0) {
     return (
       <div className="empty-state">
         <p>No hay películas para mostrar.</p>
@@ -13,7 +12,6 @@ function PeliculaList({ peliculas, onEditar, onEliminar }) {
 
   return (
     <div className="pelicula-list">
-
       {peliculas.map((pelicula) => (
         <PeliculaItem
           key={pelicula.id}
